@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Секретный квест с капибарами 🍊</title>
+    <style>
+        body {
+            background: #ffe0b2;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Comic Sans MS', cursive;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        /* Дождь из капибар */
+        .capy-rain {
+            position: fixed;
+            top: -100px;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Стили карточек */
+        .window {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            border: 6px solid #8d6e63;
+            text-align: center;
+            z-index: 10;
+            box-shadow: 0 15px 0 #6d4c41;
+            max-width: 400px;
+        }
+
+        .btn {
+            padding: 15px 25px;
+            font-size: 20px;
+            cursor: pointer;
+            border-radius: 20px;
+            border: none;
+            margin: 10px;
+            font-weight: bold;
+            transition: 0.1s;
+        }
+
+        #yesBtn { background: #4caf50; color: white; position: relative; }
+        #noBtn { background: #f44336; color: white; }
+        
+        input {
+            padding: 10px;
+            font-size: 18px;
+            border-radius: 10px;
+            border: 3px solid #8d6e63;
+            margin-bottom: 15px;
+            width: 80%;
+        }
+
+        .main-img { width: 100%; border-radius: 20px; }
+    </style>
+</head>
+<body>
+
+    <div id="auth" class="window">
+        <h2>Введите секретный код</h2>
+        <input type="text" id="passInput" placeholder="Кто ты?">
+        <br>
+        <button class="btn" style="background:#8d6e63; color:white;" onclick="check()">Войти</button>
+    </div>
+
+    <div id="game" class="window" style="display:none;">
+        <img src="" class="main-img">
+        <h3>Мы пойдем в парк аттракционов, когда ты приедешь? 🎢</h3>
+        <button id="yesBtn" class="btn" onmouseover="escapeBtn()" onclick="step1()">ДА!</button>
+        <button id="noBtn" class="btn" onclick="alert('Упс! Капибары запретили нажимать Нет!')">Нет</button>
+    </div>
+
+    <div id="final" class="window" style="display:none;">
+        <img src="http://googleusercontent.com/image_collection/image_retrieval/9989680603679937766_1" class="main-img">
+        <h1>Ураааа, хехе! 🎉</h1>
+        <p>Капибары уже пакуют чемоданы в парк!</p>
+    </div>
+
+    <script>
+        // Создаем много капибар на фоне
+        function createRain() {
+            for (let i = 0; i < 20; i++) {
+                const img = document.createElement('img');
+                img.src = 'http://googleusercontent.com/image_collection/image_retrieval/9989680603679937766_0';
+                img.className = 'capy-rain';
+                img.style.left = Math.random() * 100 + 'vw';
+                img.style.width = (40 + Math.random() * 60) + 'px';
+                img.style.animationDuration = (3 + Math.random() * 5) + 's';
+                img.style.animationDelay = Math.random() * 5 + 's';
+                document.body.appendChild(img);
+            }
+        }
+        createRain();
+
+        function check() {
+            if (document.getElementById('passInput').value.toLowerCase() === 'душнила') {
+                document.getElementById('auth').style.display = 'none';
+                document.getElementById('game').style.display = 'block';
+            } else {
+                alert('Неверный код! Подсказка: д_ш_и_л_а');
+            }
+        }
+
+        function escapeBtn() {
+            const btn = document.getElementById('yesBtn');
+            btn.style.position = 'fixed';
+            btn.style.left = Math.random() * 80 + '%';
+            btn.style.top = Math.random() * 80 + '%';
+        }
+
+        function step1() {
+            if (confirm("Точно прям точно??")) {
+                if (confirm("Точно точно??? уверен?")) {
+                    document.getElementById('game').style.display = 'none';
+                    document.getElementById('final').style.display = 'block';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
